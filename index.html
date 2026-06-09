@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapiens Lumen - Educación Visual Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Sapiens Lumen</h2>
+        </div>
+        <nav>
+            <a href="#" onclick="showSection('dashboard')" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#" onclick="showSection('cursos')"><i class="fas fa-book"></i> Cursos</a>
+            <a href="#" onclick="showSection('progreso')"><i class="fas fa-chart-line"></i> Progreso</a>
+            <a href="#" onclick="showSection('comunidad')"><i class="fas fa-users"></i> Comunidad</a>
+            <a href="#" onclick="showSection('perfil')"><i class="fas fa-user"></i> Perfil</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar lecciones...">
+                </div>
+                <div class="user-info">
+                    <img src="assets/images/avatar.jpg" alt="Usuario" class="avatar">
+                    <span>Juan Pérez</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="welcome">
+                <h2>¡Bienvenido de vuelta, Juan!</h2>
+                <p>Continúa tu aprendizaje en Visual Studio</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Progreso General</h3>
+                    <div class="progress-circle">68%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Lecciones Completadas</h3>
+                    <p class="big-number">24</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Horas de Estudio</h3>
+                    <p class="big-number">47</p>
+                </div>
+            </div>
+
+            <div class="continue-learning">
+                <h3>Continúa Aprendiendo</h3>
+                <div class="course-card" onclick="openLesson(1)">
+                    <h4>Depuración Avanzada en VS</h4>
+                    <p>Lección 5 • 12 min restantes</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cursos Section -->
+        <section id="cursos-section" class="content-section">
+            <h2>Cursos Disponibles</h2>
+            <div class="courses-grid">
+                <div class="course-card" onclick="startCourse(1)">
+                    <div class="course-img">VS</div>
+                    <h3>Introducción a Visual Studio</h3>
+                    <p>Domina el IDE más poderoso para desarrollo .NET</p>
+                    <span class="level">Principiante</span>
+                </div>
+                <div class="course-card" onclick="startCourse(2)">
+                    <div class="course-img">Debug</div>
+                    <h3>Depuración Profesional</h3>
+                    <p>Técnicas avanzadas de debugging</p>
+                    <span class="level">Intermedio</span>
+                </div>
+                <div class="course-card" onclick="startCourse(3)">
+                    <div class="course-img">Ext</div>
+                    <h3>Extensiones y Personalización</h3>
+                    <p>Mejora tu productividad</p>
+                    <span class="level">Avanzado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progreso Section -->
+        <section id="progreso-section" class="content-section">
+            <h2>Tu Progreso</h2>
+            <div class="progress-container">
+                <div class="module">
+                    <h4>Módulo 1: Fundamentos</h4>
+                    <div class="progress-bar"><div class="progress" style="width: 100%"></div></div>
+                    <span>100% Completado</span>
+                </div>
+                <div class="module">
+                    <h4>Módulo 2: Depuración</h4>
+                    <div class="progress-bar"><div class="progress" style="width: 65%"></div></div>
+                    <span>65% Completado</span>
+                </div>
+                <div class="module">
+                    <h4>Módulo 3: Extensiones</h4>
+                    <div class="progress-bar"><div class="progress" style="width: 30%"></div></div>
+                    <span>30% Completado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lesson Modal -->
+        <div id="lesson-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="lesson-title">Lección: Depuración Avanzada</h2>
+                <div class="lesson-video">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Simulación de Video (Reproduce en tu mente: breakpoints, watch windows)</p>
+                    </div>
+                </div>
+                <div class="code-editor">
+                    <h4>Editor de Código Simulado</h4>
+                    <pre><code>// Ejemplo de código C#
+// Pon breakpoints aquí
+public void Calcular(int a, int b) {
+    int resultado = a + b;
+    Console.WriteLine(resultado);
+}</code></pre>
+                </div>
+                <button onclick="completeLesson()" class="btn-primary">Marcar como Completada</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Sapiens Lumen - Plataforma Educativa para Visual Studio</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
